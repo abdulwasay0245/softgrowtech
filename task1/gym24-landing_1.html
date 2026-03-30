@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYM24 – Free Trial Session With a Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+  
+    :root {
+      --black: #000;
+      --dark: #111;
+      --card: #222;
+      --yellow: #faff00;
+      --white: #fff;
+      --text-light: rgba(255,255,255,0.75);
+      --container: 1160px;
+      --radius-card: 20px;
+      --radius-pass: 10px;
+      --radius-btn: 30px;
+    }
+
+    /* ── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { background: none; border: none; cursor: pointer; font-family: inherit; color: inherit; }
+
+   
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 32px 0;
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: 'Bruno Ace SC', cursive;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+    }
+    .nav__logo span { color: var(--yellow); }
+    .nav__links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .nav__links a:hover { color: var(--yellow); }
+
+
+    .hero {
+      position: relative;
+      height: 791px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+    }
+    .hero__img {
+      position: absolute;
+      right: 0; top: 0;
+      width: 65%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero__grad-left {
+      position: absolute;
+      inset: 0;
+      width: 65%;
+      background: linear-gradient(90deg, #000 60%, transparent 100%);
+      z-index: 1;
+    }
+    .hero__grad-right {
+      position: absolute;
+      right: 0; top: 0;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(270deg, #000 0%, transparent 100%);
+      z-index: 1;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      padding-top: 80px;
+    }
+    .hero__title {
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 500;
+      line-height: 1.1;
+      max-width: 620px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero__btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #000;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 0 36px;
+      height: 52px;
+      line-height: 52px;
+      border-radius: var(--radius-btn);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    .hero__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(250,255,0,0.35);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    .advantages {
+      padding: 80px 0 70px;
+    }
+    .advantages__title { margin-bottom: 48px; }
+    .advantages__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 80px;
+    }
+    .adv-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .adv-item__icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250,255,0,0.08);
+      border-radius: 50%;
+      border: 1px solid rgba(250,255,0,0.2);
+    }
+    .adv-item__icon svg { width: 24px; height: 24px; fill: var(--yellow); }
+    .adv-item__body {}
+    .adv-item__name {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .adv-item__desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+
+    .membership {
+      padding: 80px 0;
+    }
+    .membership__title { margin-bottom: 56px; text-align: center; }
+    .membership__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pass-card {
+      background: var(--card);
+      border-radius: var(--radius-pass);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .pass-card__head {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .pass-card__name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pass-card__price {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--yellow);
+    }
+    .pass-card__body {
+      padding: 20px;
+      flex: 1;
+    }
+    .pass-card__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+    .pass-card__feature svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: var(--yellow);
+      margin-top: 1px;
+    }
+    .pass-card__footer {
+      padding: 0 20px 24px;
+      text-align: center;
+    }
+    .pass-card__btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #000;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 8px 36px;
+      border-radius: var(--radius-btn);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pass-card__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250,255,0,0.3);
+    }
+
+
+    .about {
+      padding: 80px 0;
+    }
+    .about__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about__content {}
+    .about__title { margin-bottom: 28px; }
+    .about__text {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+    .about__text p + p { margin-top: 16px; }
+    .about__photo {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      height: 429px;
+    }
+    .about__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .about__dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .about__dot {
+      width: 40px;
+      height: 2px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .about__dot.active { background: var(--yellow); }
+
+
+    .trainers {
+      padding: 80px 0;
+    }
+    .trainers__title { margin-bottom: 48px; text-align: center; }
+    .trainers__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trainer-card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.25s;
+    }
+    .trainer-card:hover { transform: translateY(-6px); }
+    .trainer-card__photo {
+      width: 100%;
+      height: 297px;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .trainer-card__body {
+      padding: 16px 20px 20px;
+    }
+    .trainer-card__name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .trainer-card__socials {
+      display: flex;
+      gap: 12px;
+    }
+    .trainer-card__social {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .trainer-card__social:hover {
+      border-color: var(--yellow);
+      background: rgba(250,255,0,0.08);
+    }
+    .trainer-card__social svg {
+      width: 16px; height: 16px; fill: var(--white);
+    }
+
+
+    .footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer__logo {
+      font-family: 'Bruno Ace SC', cursive;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .footer__logo span { color: var(--yellow); }
+    .footer__desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+    .footer__heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .footer__addr {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    .footer__contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .footer__contact-item svg { width: 20px; height: 20px; fill: var(--yellow); flex-shrink: 0; }
+    .footer__socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .footer__social {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .footer__social:hover {
+      border-color: var(--yellow);
+      background: rgba(250,255,0,0.08);
+    }
+    .footer__social svg { width: 18px; height: 18px; fill: var(--white); }
+
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    @media (max-width: 1024px) {
+      .membership__grid { grid-template-columns: repeat(2, 1fr); }
+      .trainers__grid { grid-template-columns: repeat(2, 1fr); }
+      .advantages__grid { gap: 24px 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .hero { height: auto; min-height: 550px; padding: 120px 0 80px; }
+      .hero__img { width: 100%; opacity: 0.35; }
+      .hero__grad-left { width: 100%; }
+      .advantages__grid { grid-template-columns: 1fr; }
+      .membership__grid { grid-template-columns: 1fr; }
+      .about__inner { grid-template-columns: 1fr; }
+      .trainers__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .trainers__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">GYM<span>24</span></a>
+        <ul class="nav__links">
+          <li><a href="#advantages">Advantages</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="hero">
+    <div class="hero__bg">
+      <img
+        class="hero__img"
+        src="https://www.figma.com/api/mcp/asset/16ab3fa6-f1a6-4ab9-8329-e1a5d8501bdc"
+        alt="Gym athlete"
+      />
+      <div class="hero__grad-left"></div>
+      <div class="hero__grad-right"></div>
+    </div>
+    <div class="hero__content">
+      <h1 class="hero__title">Free trial session with a trainer</h1>
+      <a href="#membership" class="hero__btn">Detailed</a>
+    </div>
+  </section>
+
+  <section class="advantages" id="advantages">
+    <div class="container">
+      <h2 class="section-title advantages__title reveal">Reasons to join</h2>
+      <div class="advantages__grid">
+
+        <div class="adv-item reveal">
+          <div class="adv-item__icon">
+            <!-- area icon -->
+            <svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3V3zm11 0h7v7h-2V5h-5V3zM3 14h2v5h5v2H3v-7zm16 5h-5v2h7v-7h-2v5z"/></svg>
+          </div>
+          <div class="adv-item__body">
+            <p class="adv-item__name">15 000 sq.m.</p>
+            <p class="adv-item__desc">A spacious gym for sports – a safe distance between exercise machines</p>
+          </div>
+        </div>
+
+        <div class="adv-item reveal">
+          <div class="adv-item__icon">
+            <!-- equipment icon -->
+            <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg>
+          </div>
+          <div class="adv-item__body">
+            <p class="adv-item__name">More than 200 equipment</p>
+            <p class="adv-item__desc">No queues at the simulators. Premium equipment from LifeStyle, Hammer Strength, TechnoGym.</p>
+          </div>
+        </div>
+
+        <div class="adv-item reveal">
+          <div class="adv-item__icon">
+            <!-- zones icon -->
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <div class="adv-item__body">
+            <p class="adv-item__name">4 fitness zones</p>
+            <p class="adv-item__desc">From cardio to functional and cycle. Separate area for boxing and mixed martial arts</p>
+          </div>
+        </div>
+
+        <div class="adv-item reveal">
+          <div class="adv-item__icon">
+            <!-- clock icon -->
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div class="adv-item__body">
+            <p class="adv-item__name">Round-the-clock operation</p>
+            <p class="adv-item__desc">The gym is open 24 hours a day, also works on all holidays and weekends</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="membership" id="membership">
+    <div class="container">
+      <h2 class="section-title membership__title reveal">Gym membership</h2>
+      <div class="membership__grid">
+
+        <!-- Pass Trial -->
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass 'Trial'</p>
+            <p class="pass-card__price">$ 0</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Access to the gym from 8:00 to 14:00
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              The trainer on duty will introduce you to the gym
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass 'Easy Start'</p>
+            <p class="pass-card__price">$ 119</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Visit without restrictions 24/7
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Individual training program
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Access to the VTRAINER application
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Trainer support
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass 'Free Time'</p>
+            <p class="pass-card__price">$ 49</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              The entrance time to the gym is from 14:00 to 16:00
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Without suspension of gym membership
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              The trainer on duty will introduce you to the gym
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass '1 Month 24/7'</p>
+            <p class="pass-card__price">$ 85</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Visit without restrictions 24/7
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              The trainer on duty will introduce you to the gym
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass 'In Shape (AM)'</p>
+            <p class="pass-card__price">$ 165</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Training in mini-groups until 14:00
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Without suspension of gym membership
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Classes with a trainer in a mini-group 3 times a week
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Trainer support
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+        <div class="pass-card reveal">
+          <div class="pass-card__head">
+            <p class="pass-card__name">Pass 'In Shape (PM)'</p>
+            <p class="pass-card__price">$ 195</p>
+          </div>
+          <div class="pass-card__body">
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Training in mini-groups until 17:00
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Without suspension of gym membership
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Classes with a trainer in a mini-group 3 times a week
+            </div>
+            <div class="pass-card__feature">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Trainer support
+            </div>
+          </div>
+          <div class="pass-card__footer">
+            <a href="#" class="pass-card__btn">Buy</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__inner">
+        <div class="about__content reveal">
+          <h2 class="section-title about__title">About us</h2>
+          <div class="about__text">
+            <p>Gym24 is a leading fitness center located near Grushevka metro station, offering over 1500 sq. m of space dedicated to top-of-the-line workout equipment from leading brands such as Hammer Strength, Life Fitness, and TechnoGym.</p>
+            <p>With affordable membership options, Gym24 is accessible to everyone who wants to reach their fitness goals, whether it's building strength, increasing endurance, or losing weight.</p>
+            <p>Certified trainers at Gym24 provide expert guidance and support to develop personalized workout plans tailored to each individual's needs and goals.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="about__photo">
+            <img
+              id="aboutPhoto"
+              src="https://www.figma.com/api/mcp/asset/016114ba-619b-48a2-ae78-93bf304d42b9"
+              alt="Gym interior"
+            />
+          </div>
+          <div class="about__dots" id="aboutDots">
+            <div class="about__dot active" data-idx="0"></div>
+            <div class="about__dot" data-idx="1"></div>
+            <div class="about__dot" data-idx="2"></div>
+            <div class="about__dot" data-idx="3"></div>
+            <div class="about__dot" data-idx="4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trainers" id="trainers">
+    <div class="container">
+      <h2 class="section-title trainers__title reveal">Trainers staff</h2>
+      <div class="trainers__grid">
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/fc2680bd-8092-44e1-9228-a562e43f7283" alt="Victoria Shurpik" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Victoria Shurpik</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/706bde50-50e4-46ba-9bb7-acc21c3cdd9f" alt="Elizabeth Lavrinenko" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Elizabeth Lavrinenko</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/3f163134-53e3-438e-8fb5-1e7c311019df" alt="Ivan Gladkikh" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Ivan Gladkikh</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/a451ae0f-ccef-47d5-b08f-12269cc03362" alt="Lyudmila Sabilo" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Lyudmila Sabilo</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/bdf12133-6a26-45a0-9c1a-edfbe8f03c1a" alt="Evgeny Gurkov" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Evgeny Gurkov</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/d5f4d7f7-3731-47ab-8bdc-1402552c56fd" alt="Anatoly Prytytsky" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Anatoly Prytytsky</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/ddfa8bf4-d7fd-4de6-a568-dc284f5e9333" alt="Victor Ludkovich" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Victor Ludkovich</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card reveal">
+          <img class="trainer-card__photo" src="https://www.figma.com/api/mcp/asset/95e1f519-d4a6-483f-9d75-7062ae12328a" alt="Maria Masyak" />
+          <div class="trainer-card__body">
+            <p class="trainer-card__name">Maria Masyak</p>
+            <div class="trainer-card__socials">
+              <a href="#" class="trainer-card__social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="trainer-card__social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__logo">GYM<span>24</span></p>
+          <p class="footer__desc">Build strength and confidence at our gym with state-of-the-art equipment, personalized training, and a motivating community</p>
+        </div>
+        <div>
+          <p class="footer__heading">Address</p>
+          <p class="footer__addr">Republic of Belarus<br>Minsk city<br>Dzerzhinsky Avenue 15</p>
+        </div>
+        <div>
+          <p class="footer__heading">Contact</p>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            +375(44)-777-24-12
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            gym24@gmail.com
+          </div>
+          <div class="footer__socials">
+            <div class="footer__social">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" fill="white"/></svg>
+            </div>
+            <div class="footer__social">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="white"/></svg>
+            </div>
+            <div class="footer__social">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
+            </div>
+            <div class="footer__social">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="white"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // About photo dots
+    const aboutPhotos = [
+      'https://www.figma.com/api/mcp/asset/016114ba-619b-48a2-ae78-93bf304d42b9',
+      'https://www.figma.com/api/mcp/asset/fc2680bd-8092-44e1-9228-a562e43f7283',
+      'https://www.figma.com/api/mcp/asset/706bde50-50e4-46ba-9bb7-acc21c3cdd9f',
+      'https://www.figma.com/api/mcp/asset/3f163134-53e3-438e-8fb5-1e7c311019df',
+      'https://www.figma.com/api/mcp/asset/a451ae0f-ccef-47d5-b08f-12269cc03362',
+    ];
+    const photoEl = document.getElementById('aboutPhoto');
+    const dots = document.querySelectorAll('.about__dot');
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.dataset.idx);
+        photoEl.style.opacity = 0;
+        setTimeout(() => {
+          photoEl.src = aboutPhotos[idx];
+          photoEl.style.opacity = 1;
+        }, 200);
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+    photoEl.style.transition = 'opacity 0.2s';
+
+    let cur = 0;
+    setInterval(() => {
+      cur = (cur + 1) % aboutPhotos.length;
+      dots[cur].click();
+    }, 4000);
+  </script>
+</body>
+</html>
